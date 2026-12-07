@@ -1,0 +1,30 @@
+
+
+
+@baseUrl = http://localhost:3001/api/auth
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiOGI1Y2ZiZC0wYTk3LTRlZTYtODkzYS1kYjM1NDlhODRmNTgiLCJlbWFpbCI6IlNzYWg1ODAzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjYyNzkxOSwiZXhwIjoxNzk2NjMxNTE5fQ.tdiGXmxsrvLJ_xXihoXemha3qcRzFVR_ZHZsuiM_Hlk
+
+### Get current user profile
+GET {{baseUrl}}/me HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Create or initialize user profile
+POST {{baseUrl}}/register HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "Ssah5803@gmail.com",
+  "password": "Ssah5803@"
+}
+
+### Partially update user profile
+POST {{baseUrl}}/login HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "Ssah5803@gmail.com",
+  "password": "Ssah5803@"
+}
