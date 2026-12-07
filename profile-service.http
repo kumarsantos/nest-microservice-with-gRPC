@@ -1,0 +1,21 @@
+
+
+
+@baseUrl = http://localhost:3002/api/profile
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiOGI1Y2ZiZC0wYTk3LTRlZTYtODkzYS1kYjM1NDlhODRmNTgiLCJlbWFpbCI6IlNzYWg1ODAzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjY0MDgzNCwiZXhwIjoxNzk2NjQ0NDM0fQ.FJ_r0QLR4CT3KwQC5suKUZ0nbARqL3nWXQLotpkkNvI
+
+### Get current user profile
+GET {{baseUrl}}/my-profile HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Create or initialize user profile
+PATCH  {{baseUrl}}/my-profile HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "Ssah5803@gmail.com",
+  "firstName":"Hello Testing Update on the profile "
+}
+

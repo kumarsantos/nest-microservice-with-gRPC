@@ -2,7 +2,7 @@
 
 
 @baseUrl = http://localhost:3001/api/auth
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiOGI1Y2ZiZC0wYTk3LTRlZTYtODkzYS1kYjM1NDlhODRmNTgiLCJlbWFpbCI6IlNzYWg1ODAzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjYyNzkxOSwiZXhwIjoxNzk2NjMxNTE5fQ.tdiGXmxsrvLJ_xXihoXemha3qcRzFVR_ZHZsuiM_Hlk
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiOGI1Y2ZiZC0wYTk3LTRlZTYtODkzYS1kYjM1NDlhODRmNTgiLCJlbWFpbCI6IlNzYWg1ODAzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjYzOTQyMywiZXhwIjoxNzk2NjQzMDIzfQ.Adfb9751Hj_rHxvJ4mqM4b9Kegege10cpl5A0t85Md8
 
 ### Get current user profile
 GET {{baseUrl}}/me HTTP/1.1

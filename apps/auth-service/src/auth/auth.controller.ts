@@ -41,7 +41,9 @@ export class AuthController {
   }
 
   @grpcMethod('AuthService', 'ValidateToken') //ValidateToken gRPC method from shared proto file
+  @Public()
   ValidateToken(data: { token: string }) {
+    console.log({ data });
     return this.authService.validateToken(data.token);
   }
 }

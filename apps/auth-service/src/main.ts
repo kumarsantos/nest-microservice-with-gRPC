@@ -25,8 +25,8 @@ async function bootstrap() {
       options: {
         package: 'auth', // should match the package name in your .proto file
         protoPath: join(
-          __dirname,
-          '../../../../libs/shared/src/proto/auth.proto',
+          process.cwd(),
+          '../../libs/shared/src/proto/auth.proto',
         ), // path to your .proto file in libs/shared
         url: grpcUrl, // port and host for the gRPC server not for the public API
         // keepalive: {
@@ -70,7 +70,7 @@ async function bootstrap() {
 
   // 6. Start all microservices first, then HTTP server
   await app.startAllMicroservices();
-  const httpPort = Number(process.env.PORT ?? 3000);
+  const httpPort = Number(process.env.PORT ?? 3001);
   await app.listen(httpPort, '0.0.0.0');
 
   logger.log(`HTTP server running on 0.0.0.0:${httpPort}`);

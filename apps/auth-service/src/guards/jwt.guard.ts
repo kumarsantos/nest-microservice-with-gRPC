@@ -25,6 +25,7 @@ export class JwtAuthGuard implements CanActivate {
     if (isPublic) {
       return true;
     }
+    if (context.getType() !== 'http') return true;
 
     const request = context.switchToHttp().getRequest<Request>();
     const authHeader = request.headers['authorization'];
