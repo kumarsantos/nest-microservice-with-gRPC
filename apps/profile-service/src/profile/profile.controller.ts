@@ -12,12 +12,12 @@ import { UpdateProfileDto } from './dto/update-profile.dto';
 export class ProfileController {
   constructor(private profileService: ProfileService) {}
 
-  @Get('my-profile')
+  @Get()
   async getProfile(@CurrentUser() user: GrpcAuthenticatedUser) {
     return this.profileService.getProfile(user.userId);
   }
 
-  @Patch('my-profile')
+  @Patch()
   async updateProfile(
     @CurrentUser() user: GrpcAuthenticatedUser,
     @Body() updateProfileDto: UpdateProfileDto,

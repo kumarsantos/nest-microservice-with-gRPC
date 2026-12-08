@@ -1,0 +1,43 @@
+# All requests go through the API gateway on port 3000.
+
+@authUrl = http://localhost:3000/api/auth/
+@profileUrl = http://localhost:3000/api/profile/
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiOGI1Y2ZiZC0wYTk3LTRlZTYtODkzYS1kYjM1NDlhODRmNTgiLCJlbWFpbCI6IlNzYWg1ODAzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjcyNTkyNywiZXhwIjoxNzk2NzI5NTI3fQ.3GnIezp6pq5SizDNAH6yfS23d54M28JzKFfC02PNIE8
+
+### Register (public)
+POST {{authUrl}}/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "Ssah5803@gmail.com",
+  "password": "Ssah5803@"
+}
+
+### Login (public) - send ONE JSON object only
+POST {{authUrl}}/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "Ssah5803@gmail.com",
+  "password": "Ssah5803@"
+}
+
+### Get current user
+GET {{authUrl}}/me HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Get my profile
+GET {{profileUrl}} HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Update my profile
+PATCH {{profileUrl}} HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "Ssah5803@gmail.com",
+  "firstName": "Hello Testing Update on the profile 2"
+}

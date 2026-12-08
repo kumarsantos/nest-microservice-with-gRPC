@@ -3,13 +3,11 @@ import { AuthClient } from './clients/auth.client';
 import { db } from './db';
 import { sql } from 'drizzle-orm/sql/sql';
 import { ProfileModule } from './profile/profile.module';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 
 @Module({
   imports: [ProfileModule],
-  controllers: [AppController],
-  providers: [AuthClient, AppService],
+  controllers: [],
+  providers: [AuthClient],
 })
 export class AppModule implements OnModuleInit {
   private readonly logger = new Logger('Database');

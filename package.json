@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "auth": "pnpm --filter auth-service start:dev",
-    "profile": "pnpm --filter profile-service start:dev",
-    "gateway": "pnpm --filter api-gateway start:dev"
+    "docker:up": "docker compose up -d",
+    "auth": "pnpm docker:up && pnpm --filter auth-service start:dev",
+    "profile": "pnpm docker:up && pnpm --filter profile-service start:dev",
+    "gateway": "pnpm docker:up && pnpm --filter api-gateway start:dev"
   }
 }
